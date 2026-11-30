@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-11-30
+A live region only announces if it is already in the accessibility tree when its text changes, and `hidden` or `display: none` removes it from that tree, so keep the `aria-live` element outside any container you toggle and set its `textContent` later. I moved the live region in Notice Tray out of its closable panel and into `document.body` for that reason.
+
 ### 2026-11-29
 Use `wp.a11y.speak( message )` (script handle `wp-a11y`) to tell screen reader users about results that change without a page load, like a live search: it writes to a polite ARIA live region, and `'assertive'` as the second argument interrupts instead. I added it to Command Deck, which now announces the result count once typing and searching settle.
 

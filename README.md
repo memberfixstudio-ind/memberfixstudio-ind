@@ -47,9 +47,9 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## What I'm learning
 
 <!-- LEARNING:START -->
+- **2026-11-30:** A live region only announces if it is already in the accessibility tree when its text changes, and `hidden` or `display: none` removes it from that tree, so keep the `aria-live` element outside any container you toggle and set its `textContent` later. I moved the live region in Notice Tray out of its closable panel and into `document.body` for that reason.
 - **2026-11-29:** Use `wp.a11y.speak( message )` (script handle `wp-a11y`) to tell screen reader users about results that change without a page load, like a live search: it writes to a polite ARIA live region, and `'assertive'` as the second argument interrupts instead. I added it to Command Deck, which now announces the result count once typing and searching settle.
 - **2026-11-28:** Treat whatever `apply_filters()` returns as untrusted input: any callback can hand back a string, `null` or a negative number, so cast and clamp it at the point of use, e.g. `$days = max( 0, (int) apply_filters( 'my_plugin_days', 14, $row ) );`. I did that for the new `member_snapshot_ending_soon_days` filter in Member Snapshot, which lets a site change how early a plan is flagged "ending soon".
-- **2026-11-27:** A `render_block` filter can run more than once for the same block in one request, for example when something runs the content filters again, so side effects like collecting schema data should be idempotent: key the collected entries, e.g. `$items[ md5( wp_json_encode( $entry ) ) ] = $entry;`, and return `array_values( $items )`. Clear FAQ Block now does this, so a repeated render lists each question in its FAQ schema once.
 <!-- LEARNING:END -->
 
 [All development notes](NOTES.md)
