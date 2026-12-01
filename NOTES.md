@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-12-01
+When you add an `aria-label` to a button, keep its visible text at the start of it: WCAG 2.5.3 (Label in Name) wants the visible label inside the accessible name so speech-input users can say what they see, so `Sign out everywhere: Jane` works and `Log out Jane` does not. I did that in Session Watch, whose "Sign out everywhere" buttons all look the same in the table, so each one now names the person.
+
 ### 2026-11-30
 A live region only announces if it is already in the accessibility tree when its text changes, and `hidden` or `display: none` removes it from that tree, so keep the `aria-live` element outside any container you toggle and set its `textContent` later. I moved the live region in Notice Tray out of its closable panel and into `document.body` for that reason.
 
