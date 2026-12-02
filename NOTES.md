@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-12-02
+In Windows High Contrast and other forced-colors modes the browser overrides `background-color`, so an icon drawn from background-coloured pseudo-elements can vanish; wrap the fix in `@media (forced-colors: active)` and draw it with a system colour, e.g. `background: CanvasText`. I did that for the plus/minus icon in Clear FAQ Block.
+
 ### 2026-12-01
 When you add an `aria-label` to a button, keep its visible text at the start of it: WCAG 2.5.3 (Label in Name) wants the visible label inside the accessible name so speech-input users can say what they see, so `Sign out everywhere: Jane` works and `Log out Jane` does not. I did that in Session Watch, whose "Sign out everywhere" buttons all look the same in the table, so each one now names the person.
 
