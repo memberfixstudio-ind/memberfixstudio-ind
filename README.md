@@ -47,9 +47,9 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## What I'm learning
 
 <!-- LEARNING:START -->
+- **2026-12-03:** Since WordPress 7.0 you can register a simple block with PHP only: pass `register_block_type( 'my-plugin/card', array( 'render_callback' => $cb, 'supports' => array( 'autoRegister' => true ) ) )` and the editor shows it with a server-rendered preview, with no JavaScript or build step. It doesn't support `InnerBlocks`, so I'd only use it for output-only blocks like Member Snapshot's card, which I haven't moved over yet.
 - **2026-12-02:** In Windows High Contrast and other forced-colors modes the browser overrides `background-color`, so an icon drawn from background-coloured pseudo-elements can vanish; wrap the fix in `@media (forced-colors: active)` and draw it with a system colour, e.g. `background: CanvasText`. I did that for the plus/minus icon in Clear FAQ Block.
 - **2026-12-01:** When you add an `aria-label` to a button, keep its visible text at the start of it: WCAG 2.5.3 (Label in Name) wants the visible label inside the accessible name so speech-input users can say what they see, so `Sign out everywhere: Jane` works and `Log out Jane` does not. I did that in Session Watch, whose "Sign out everywhere" buttons all look the same in the table, so each one now names the person.
-- **2026-11-30:** A live region only announces if it is already in the accessibility tree when its text changes, and `hidden` or `display: none` removes it from that tree, so keep the `aria-live` element outside any container you toggle and set its `textContent` later. I moved the live region in Notice Tray out of its closable panel and into `document.body` for that reason.
 <!-- LEARNING:END -->
 
 [All development notes](NOTES.md)

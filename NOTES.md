@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-12-03
+Since WordPress 7.0 you can register a simple block with PHP only: pass `register_block_type( 'my-plugin/card', array( 'render_callback' => $cb, 'supports' => array( 'autoRegister' => true ) ) )` and the editor shows it with a server-rendered preview, with no JavaScript or build step. It doesn't support `InnerBlocks`, so I'd only use it for output-only blocks like Member Snapshot's card, which I haven't moved over yet.
+
 ### 2026-12-02
 In Windows High Contrast and other forced-colors modes the browser overrides `background-color`, so an icon drawn from background-coloured pseudo-elements can vanish; wrap the fix in `@media (forced-colors: active)` and draw it with a system colour, e.g. `background: CanvasText`. I did that for the plus/minus icon in Clear FAQ Block.
 
