@@ -47,9 +47,9 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## What I'm learning
 
 <!-- LEARNING:START -->
+- **2026-12-04:** Set `"textdomain"` in `block.json` and `register_block_type()` translates the block's `title`, `description` and `keywords` for you at registration, so you don't need `__()` for them in PHP; the editor strings in your JS still need `wp_set_script_translations()`. Members Only already does both, and today I wrapped one more editor string in `__()` so its "Shown to" bar can be translated.
 - **2026-12-03:** Since WordPress 7.0 you can register a simple block with PHP only: pass `register_block_type( 'my-plugin/card', array( 'render_callback' => $cb, 'supports' => array( 'autoRegister' => true ) ) )` and the editor shows it with a server-rendered preview, with no JavaScript or build step. It doesn't support `InnerBlocks`, so I'd only use it for output-only blocks like Member Snapshot's card, which I haven't moved over yet.
 - **2026-12-02:** In Windows High Contrast and other forced-colors modes the browser overrides `background-color`, so an icon drawn from background-coloured pseudo-elements can vanish; wrap the fix in `@media (forced-colors: active)` and draw it with a system colour, e.g. `background: CanvasText`. I did that for the plus/minus icon in Clear FAQ Block.
-- **2026-12-01:** When you add an `aria-label` to a button, keep its visible text at the start of it: WCAG 2.5.3 (Label in Name) wants the visible label inside the accessible name so speech-input users can say what they see, so `Sign out everywhere: Jane` works and `Log out Jane` does not. I did that in Session Watch, whose "Sign out everywhere" buttons all look the same in the table, so each one now names the person.
 <!-- LEARNING:END -->
 
 [All development notes](NOTES.md)
