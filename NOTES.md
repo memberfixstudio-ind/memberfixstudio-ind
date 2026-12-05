@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-12-05
+Since WordPress 6.3 you can pass a loading strategy in the fifth argument of `wp_enqueue_script()`, e.g. `array( 'strategy' => 'defer', 'in_footer' => true )`, instead of filtering `script_loader_tag` by hand; use `async` only for scripts with no dependencies. Command Deck still enqueues in the footer without a strategy, so `defer` is something I could add there.
+
 ### 2026-12-04
 Set `"textdomain"` in `block.json` and `register_block_type()` translates the block's `title`, `description` and `keywords` for you at registration, so you don't need `__()` for them in PHP; the editor strings in your JS still need `wp_set_script_translations()`. Members Only already does both, and today I wrapped one more editor string in `__()` so its "Shown to" bar can be translated.
 
