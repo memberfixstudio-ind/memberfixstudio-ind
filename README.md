@@ -1,8 +1,6 @@
 ![Rohan Salave — Useful WordPress software](assets/header.svg)
 
-# Rohan Salave — WordPress plugin developer
-
-**WordPress developer: custom plugins, Gutenberg blocks, MemberPress/LearnDash.**
+# WordPress developer: custom plugins, Gutenberg blocks, MemberPress/LearnDash
 
 I'm Rohan Salave, the developer behind [MemberFix Studio](https://memberfix.studio/). I build WordPress tools that make everyday work easier: clear interfaces, careful integrations and tests against real WordPress behavior. My open-source projects show the code, the tradeoffs and the release evidence.
 
@@ -57,7 +55,17 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## This week
 
 <!-- WEEKLY:START -->
-This week I shipped [Autoload Checkup](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/autoload-checkup), which adds **Tools → Autoload Checkup** so site owners can see which options are behind Site Health's "Autoloaded options could affect performance" warning and which plugin likely left them, then stop autoloading the ones they choose with one-click undo and without deleting anything. Command Deck now announces its result count to screen readers and gives actions added through its filter a default group, Notice Tray announces count changes while its tray is closed, Session Watch's "Sign out everywhere" buttons name each person, Clear FAQ Block's icon stays visible in Windows High Contrast mode, Member Snapshot sanitizes rows returned by its filters, and Members Only's editor bar reads "Members of ..." for MemberPress audiences. Six of this week's seven notes went into code: `wp.a11y.speak()` in Command Deck, moving the live region out of the hidden panel in Notice Tray, visible text first in `aria-label` in Session Watch (and Autoload Checkup's buttons), forced-colors styles in Clear FAQ Block (and Autoload Checkup's size bars), a translatable editor string in Members Only, and the `defer` loading strategy in Autoload Checkup.
+**Shipped:** [Autoload Checkup](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/autoload-checkup) shows which options trigger Site Health's "Autoloaded options could affect performance" warning and which plugin likely left them. You can then stop autoloading the ones you choose, with one-click undo and nothing deleted.
+
+**Improved:**
+- **Command Deck:** announces its result count to screen readers, and actions added through its filter now get a default group.
+- **Notice Tray:** announces count changes while the tray is closed.
+- **Session Watch:** each "Sign out everywhere" button now names the person it signs out.
+- **Clear FAQ Block:** the icon stays visible in Windows High Contrast mode.
+- **Member Snapshot:** sanitizes rows returned by its filters.
+- **Members Only:** the editor bar reads "Members of …" for MemberPress audiences.
+
+**Applied from my notes:** 6 of this week's 7 notes went into code. Examples are `wp.a11y.speak()` in Command Deck, forced-colors styles in Clear FAQ Block, and the `defer` loading strategy in Autoload Checkup.
 <!-- WEEKLY:END -->
 
 ## Also building
