@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-12-07
+For a modal, `dialog.showModal()` on a native `<dialog>` gives you the top layer, an inert page behind it and Escape to close for free, so you don't need a hand-written focus trap; call `dialog.close()` and return focus to the button that opened it. Notice Tray's panel is a custom `role="dialog"` rather than a `<dialog>`, so today I added a small Tab/Shift+Tab loop so keyboard focus stays inside it while it's open.
+
 ### 2026-12-05
 Since WordPress 6.3 you can pass a loading strategy in the fifth argument of `wp_enqueue_script()`, e.g. `array( 'strategy' => 'defer', 'in_footer' => true )`, instead of filtering `script_loader_tag` by hand; use `async` only for scripts with no dependencies. Command Deck still enqueues in the footer without a strategy, so `defer` is something I could add there.
 
