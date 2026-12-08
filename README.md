@@ -45,9 +45,9 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## What I'm learning
 
 <!-- LEARNING:START -->
+- **2026-12-08:** PHP 8.4 added `array_any()`, `array_all()`, `array_find()` and `array_find_key()`, so a "does any item match?" loop becomes `array_any( $fields, fn( $f ) => false !== stripos( $f, $search ) )`. They don't exist before 8.4, so a plugin that still supports PHP 7.4, like Session Watch, can't call them without a polyfill and keeps the plain `foreach`.
 - **2026-12-07:** `element.matches( selector )` throws a `SyntaxError` DOMException when the selector can't be parsed, and one bad item makes the whole comma-separated list invalid, so if selectors come from a filter, test them one at a time inside `try`/`catch`. I did that in Notice Tray, so an invalid selector added through `notice_tray_keep_selectors` no longer stops errors from staying on the page.
 - **2026-12-07:** For a modal, `dialog.showModal()` on a native `<dialog>` gives you the top layer, an inert page behind it and Escape to close for free, so you don't need a hand-written focus trap; call `dialog.close()` and return focus to the button that opened it. Notice Tray's panel is a custom `role="dialog"` rather than a `<dialog>`, so today I added a small Tab/Shift+Tab loop so keyboard focus stays inside it while it's open.
-- **2026-12-05:** Since WordPress 6.3 you can pass a loading strategy in the fifth argument of `wp_enqueue_script()`, e.g. `array( 'strategy' => 'defer', 'in_footer' => true )`, instead of filtering `script_loader_tag` by hand; use `async` only for scripts with no dependencies. Command Deck still enqueues in the footer without a strategy, so `defer` is something I could add there.
 <!-- LEARNING:END -->
 
 [All development notes](NOTES.md)
