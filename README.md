@@ -45,9 +45,9 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## What I'm learning
 
 <!-- LEARNING:START -->
+- **2026-12-09:** A `role="radiogroup"` needs an accessible name, from `aria-label` or `aria-labelledby`, otherwise a screen reader announces the options with no hint what they choose between. I added `aria-label` to the Cards / Lines / Minimal design picker in Clear FAQ Block, which had a visible label but nothing tied to the group.
 - **2026-12-08:** PHP 8.4 added `array_any()`, `array_all()`, `array_find()` and `array_find_key()`, so a "does any item match?" loop becomes `array_any( $fields, fn( $f ) => false !== stripos( $f, $search ) )`. They don't exist before 8.4, so a plugin that still supports PHP 7.4, like Session Watch, can't call them without a polyfill and keeps the plain `foreach`.
 - **2026-12-07:** `element.matches( selector )` throws a `SyntaxError` DOMException when the selector can't be parsed, and one bad item makes the whole comma-separated list invalid, so if selectors come from a filter, test them one at a time inside `try`/`catch`. I did that in Notice Tray, so an invalid selector added through `notice_tray_keep_selectors` no longer stops errors from staying on the page.
-- **2026-12-07:** For a modal, `dialog.showModal()` on a native `<dialog>` gives you the top layer, an inert page behind it and Escape to close for free, so you don't need a hand-written focus trap; call `dialog.close()` and return focus to the button that opened it. Notice Tray's panel is a custom `role="dialog"` rather than a `<dialog>`, so today I added a small Tab/Shift+Tab loop so keyboard focus stays inside it while it's open.
 <!-- LEARNING:END -->
 
 [All development notes](NOTES.md)

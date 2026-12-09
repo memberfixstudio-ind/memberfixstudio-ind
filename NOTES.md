@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-12-09
+A `role="radiogroup"` needs an accessible name, from `aria-label` or `aria-labelledby`, otherwise a screen reader announces the options with no hint what they choose between. I added `aria-label` to the Cards / Lines / Minimal design picker in Clear FAQ Block, which had a visible label but nothing tied to the group.
+
 ### 2026-12-08
 PHP 8.4 added `array_any()`, `array_all()`, `array_find()` and `array_find_key()`, so a "does any item match?" loop becomes `array_any( $fields, fn( $f ) => false !== stripos( $f, $search ) )`. They don't exist before 8.4, so a plugin that still supports PHP 7.4, like Session Watch, can't call them without a polyfill and keeps the plain `foreach`.
 
