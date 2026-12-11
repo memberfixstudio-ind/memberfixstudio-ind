@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-12-11
+`JSON.parse()` returns whatever shape was stored, not what you expect, so data read from `localStorage` should be checked with `Array.isArray()` and `typeof` before you call `.map()` on it, because one corrupt or hand-edited value would otherwise throw every time. I did that for the Recent list in Command Deck, which now drops malformed entries instead of failing to open.
+
 ### 2026-12-10
 `wp_date( $format, null )` doesn't return an empty string, it formats the current time, because the timestamp argument defaults to "now"; so a missing or `null` date from a filter or meta field quietly shows today's date, and you should check for it before formatting. I fixed this in Member Snapshot, where a custom membership row with no `expires` value was shown as "Ends on" today's date.
 

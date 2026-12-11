@@ -45,9 +45,9 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## What I'm learning
 
 <!-- LEARNING:START -->
+- **2026-12-11:** `JSON.parse()` returns whatever shape was stored, not what you expect, so data read from `localStorage` should be checked with `Array.isArray()` and `typeof` before you call `.map()` on it, because one corrupt or hand-edited value would otherwise throw every time. I did that for the Recent list in Command Deck, which now drops malformed entries instead of failing to open.
 - **2026-12-10:** `wp_date( $format, null )` doesn't return an empty string, it formats the current time, because the timestamp argument defaults to "now"; so a missing or `null` date from a filter or meta field quietly shows today's date, and you should check for it before formatting. I fixed this in Member Snapshot, where a custom membership row with no `expires` value was shown as "Ends on" today's date.
 - **2026-12-09:** A `role="radiogroup"` needs an accessible name, from `aria-label` or `aria-labelledby`, otherwise a screen reader announces the options with no hint what they choose between. I added `aria-label` to the Cards / Lines / Minimal design picker in Clear FAQ Block, which had a visible label but nothing tied to the group.
-- **2026-12-08:** PHP 8.4 added `array_any()`, `array_all()`, `array_find()` and `array_find_key()`, so a "does any item match?" loop becomes `array_any( $fields, fn( $f ) => false !== stripos( $f, $search ) )`. They don't exist before 8.4, so a plugin that still supports PHP 7.4, like Session Watch, can't call them without a polyfill and keeps the plain `foreach`.
 <!-- LEARNING:END -->
 
 [All development notes](NOTES.md)
