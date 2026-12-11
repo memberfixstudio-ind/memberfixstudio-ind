@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-12-12
+Pass `'no_found_rows' => true` and `'fields' => 'ids'` to `get_posts()` when you only need a list of IDs: it skips the extra count query used for pagination and doesn't load full post objects, and give `numberposts` a real cap instead of `-1`. I did that in Members Only's membership and course pickers, and added a `members_only_editor_choices_limit` filter so a big site can raise the 200-item cap.
+
 ### 2026-12-11
 `JSON.parse()` returns whatever shape was stored, not what you expect, so data read from `localStorage` should be checked with `Array.isArray()` and `typeof` before you call `.map()` on it, because one corrupt or hand-edited value would otherwise throw every time. I did that for the Recent list in Command Deck, which now drops malformed entries instead of failing to open.
 

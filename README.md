@@ -45,9 +45,9 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## What I'm learning
 
 <!-- LEARNING:START -->
+- **2026-12-12:** Pass `'no_found_rows' => true` and `'fields' => 'ids'` to `get_posts()` when you only need a list of IDs: it skips the extra count query used for pagination and doesn't load full post objects, and give `numberposts` a real cap instead of `-1`. I did that in Members Only's membership and course pickers, and added a `members_only_editor_choices_limit` filter so a big site can raise the 200-item cap.
 - **2026-12-11:** `JSON.parse()` returns whatever shape was stored, not what you expect, so data read from `localStorage` should be checked with `Array.isArray()` and `typeof` before you call `.map()` on it, because one corrupt or hand-edited value would otherwise throw every time. I did that for the Recent list in Command Deck, which now drops malformed entries instead of failing to open.
 - **2026-12-10:** `wp_date( $format, null )` doesn't return an empty string, it formats the current time, because the timestamp argument defaults to "now"; so a missing or `null` date from a filter or meta field quietly shows today's date, and you should check for it before formatting. I fixed this in Member Snapshot, where a custom membership row with no `expires` value was shown as "Ends on" today's date.
-- **2026-12-09:** A `role="radiogroup"` needs an accessible name, from `aria-label` or `aria-labelledby`, otherwise a screen reader announces the options with no hint what they choose between. I added `aria-label` to the Cards / Lines / Minimal design picker in Clear FAQ Block, which had a visible label but nothing tied to the group.
 <!-- LEARNING:END -->
 
 [All development notes](NOTES.md)
