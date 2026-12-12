@@ -31,7 +31,7 @@ I'm Rohan Salave, the developer behind [MemberFix Studio](https://memberfix.stud
 | [Command Deck](https://github.com/memberfixstudio-ind/command-deck) | Find admin screens and content with forgiving keyboard search | WordPress REST API · JavaScript |
 | [Clear FAQ Block](https://github.com/memberfixstudio-ind/clear-faq-block) | Paste and edit an FAQ; publish native accordions without front-end JavaScript | `block.json` · React · PHP |
 | [Member Snapshot](https://github.com/memberfixstudio-ind/member-snapshot) | Show membership plans and course progress in one card | MemberPress · LearnDash · block/shortcode |
-| [WordPress Toolbox](https://github.com/memberfixstudio-ind/wordpress-toolbox) | Small, focused WordPress utilities, such as [Notice Tray](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/notice-tray) for tidying admin notices, [Session Watch](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/session-watch) for reviewing and ending user sessions, [Members Only](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/members-only) for showing blocks to chosen members, and [Autoload Checkup](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/autoload-checkup) for slimming down autoloaded options | PHP · WordPress APIs |
+| [WordPress Toolbox](https://github.com/memberfixstudio-ind/wordpress-toolbox) | Small, focused WordPress utilities, such as [Notice Tray](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/notice-tray) for tidying admin notices, [Session Watch](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/session-watch) for reviewing and ending user sessions, [Members Only](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/members-only) for showing blocks to chosen members, [Autoload Checkup](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/autoload-checkup) for slimming down autoloaded options, and [Where Used](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/where-used) for seeing where each media file is used | PHP · WordPress APIs |
 
 ## How I approach the work
 
@@ -55,17 +55,17 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## This week
 
 <!-- WEEKLY:START -->
-**Shipped:** [Autoload Checkup](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/autoload-checkup) shows which options trigger Site Health's "Autoloaded options could affect performance" warning and which plugin likely left them. You can then stop autoloading the ones you choose, with one-click undo and nothing deleted.
+**Shipped:** [Where Used](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/where-used) shows where each image and file in the Media Library is used (posts, pages, templates, featured images, the site icon and the logo), so you can replace or delete a file without leaving a broken image behind. *Delete Permanently* also warns when a file is still in use.
 
 **Improved:**
-- **Command Deck:** announces its result count to screen readers, and actions added through its filter now get a default group.
-- **Notice Tray:** announces count changes while the tray is closed.
-- **Session Watch:** each "Sign out everywhere" button now names the person it signs out.
-- **Clear FAQ Block:** the icon stays visible in Windows High Contrast mode.
-- **Member Snapshot:** sanitizes rows returned by its filters.
-- **Members Only:** the editor bar reads "Members of …" for MemberPress audiences.
+- **Notice Tray:** keyboard focus stays inside the open tray, and an invalid filtered selector no longer breaks the built-in ones.
+- **Autoload Checkup:** deleting it on multisite now clears its stopped-options list on every site.
+- **Members Only:** a new filter sets how many memberships and courses the sidebar lists.
+- **Command Deck:** malformed entries in the Recent list are dropped instead of breaking the palette.
+- **Member Snapshot:** a custom membership row with no end date no longer shows today's date.
+- **Clear FAQ Block:** the design picker is labelled for screen readers.
 
-**Applied from my notes:** 6 of this week's 7 notes went into code. Examples are `wp.a11y.speak()` in Command Deck, forced-colors styles in Clear FAQ Block, and the `defer` loading strategy in Autoload Checkup.
+**Applied from my notes:** 6 of this week's 7 notes went into code. Examples are the multisite `uninstall.php` loop in Autoload Checkup, `localStorage` validation in Command Deck, and the `wp_date()` null check in Member Snapshot.
 <!-- WEEKLY:END -->
 
 ## Also building

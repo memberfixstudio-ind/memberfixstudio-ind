@@ -121,6 +121,19 @@ PHP strings and block editor strings are translated separately: `load_plugin_tex
 ## Weekly recaps
 
 <!-- RECAPS:START -->
+### Week of 2026-12-07
+**Shipped:** [Where Used](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/where-used) shows where each image and file in the Media Library is used (posts, pages, templates, featured images, the site icon and the logo), so you can replace or delete a file without leaving a broken image behind. *Delete Permanently* also warns when a file is still in use.
+
+**Improved:**
+- **Notice Tray:** keyboard focus stays inside the open tray, and an invalid filtered selector no longer breaks the built-in ones.
+- **Autoload Checkup:** deleting it on multisite now clears its stopped-options list on every site.
+- **Members Only:** a new filter sets how many memberships and courses the sidebar lists.
+- **Command Deck:** malformed entries in the Recent list are dropped instead of breaking the palette.
+- **Member Snapshot:** a custom membership row with no end date no longer shows today's date.
+- **Clear FAQ Block:** the design picker is labelled for screen readers.
+
+**Applied from my notes:** 6 of this week's 7 notes went into code. Examples are the multisite `uninstall.php` loop in Autoload Checkup, `localStorage` validation in Command Deck, and the `wp_date()` null check in Member Snapshot.
+
 ### Week of 2026-11-30
 This week I shipped [Autoload Checkup](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/autoload-checkup), which adds **Tools → Autoload Checkup** so site owners can see which options are behind Site Health's "Autoloaded options could affect performance" warning and which plugin likely left them, then stop autoloading the ones they choose with one-click undo and without deleting anything. Command Deck now announces its result count to screen readers and gives actions added through its filter a default group, Notice Tray announces count changes while its tray is closed, Session Watch's "Sign out everywhere" buttons name each person, Clear FAQ Block's icon stays visible in Windows High Contrast mode, Member Snapshot sanitizes rows returned by its filters, and Members Only's editor bar reads "Members of ..." for MemberPress audiences. Six of this week's seven notes went into code: `wp.a11y.speak()` in Command Deck, moving the live region out of the hidden panel in Notice Tray, visible text first in `aria-label` in Session Watch (and Autoload Checkup's buttons), forced-colors styles in Clear FAQ Block (and Autoload Checkup's size bars), a translatable editor string in Members Only, and the `defer` loading strategy in Autoload Checkup.
 
