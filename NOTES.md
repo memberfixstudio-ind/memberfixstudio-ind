@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-12-13
+`wp_die()` takes `( $message, $title, $args )`, and core also accepts an integer in the title slot as the HTTP status, so `wp_die( $msg, 403 )` works, but I prefer `wp_die( $msg, '', array( 'response' => 403 ) )` because it says what it means. I nearly "fixed" Notice Tray's old call as a bug, then checked how core handles it, found it was fine and reverted.
+
 ### 2026-12-12
 On multisite, `uninstall.php` runs once, so `delete_option()` only clears the site you happen to be on; loop `get_sites( array( 'fields' => 'ids', 'number' => 0 ) )` with `switch_to_blog()` and `restore_current_blog()` to clean every site. I added that loop to Autoload Checkup's `uninstall.php`, which used to leave its stopped-options list behind on every other site in a network.
 
