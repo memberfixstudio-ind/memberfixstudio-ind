@@ -45,9 +45,9 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## What I'm learning
 
 <!-- LEARNING:START -->
+- **2026-12-14:** When a page has more than one `<nav>`, give each its own accessible name with `aria-label`, and leave the word "navigation" out of it because screen readers already announce the landmark, so use `aria-label="Pages"` rather than `"Pages navigation"`. I wrapped Session Watch's pagination links in a labelled `<nav>`, which were a bare `div` before.
 - **2026-12-13:** `wp_die()` takes `( $message, $title, $args )`, and core also accepts an integer in the title slot as the HTTP status, so `wp_die( $msg, 403 )` works, but I prefer `wp_die( $msg, '', array( 'response' => 403 ) )` because it says what it means. I nearly "fixed" Notice Tray's old call as a bug, then checked how core handles it, found it was fine and reverted.
 - **2026-12-12:** On multisite, `uninstall.php` runs once, so `delete_option()` only clears the site you happen to be on; loop `get_sites( array( 'fields' => 'ids', 'number' => 0 ) )` with `switch_to_blog()` and `restore_current_blog()` to clean every site. I added that loop to Autoload Checkup's `uninstall.php`, which used to leave its stopped-options list behind on every other site in a network.
-- **2026-12-12:** Pass `'no_found_rows' => true` and `'fields' => 'ids'` to `get_posts()` when you only need a list of IDs: it skips the extra count query used for pagination and doesn't load full post objects, and give `numberposts` a real cap instead of `-1`. I did that in Members Only's membership and course pickers, and added a `members_only_editor_choices_limit` filter so a big site can raise the 200-item cap.
 <!-- LEARNING:END -->
 
 [All development notes](NOTES.md)

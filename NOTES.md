@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-12-14
+When a page has more than one `<nav>`, give each its own accessible name with `aria-label`, and leave the word "navigation" out of it because screen readers already announce the landmark, so use `aria-label="Pages"` rather than `"Pages navigation"`. I wrapped Session Watch's pagination links in a labelled `<nav>`, which were a bare `div` before.
+
 ### 2026-12-13
 `wp_die()` takes `( $message, $title, $args )`, and core also accepts an integer in the title slot as the HTTP status, so `wp_die( $msg, 403 )` works, but I prefer `wp_die( $msg, '', array( 'response' => 403 ) )` because it says what it means. I nearly "fixed" Notice Tray's old call as a bug, then checked how core handles it, found it was fine and reverted.
 
