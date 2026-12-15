@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-12-15
+A closed `<details>` hides its answer through the `::details-content` pseudo-element (`content-visibility: hidden`), so printing a FAQ gives you only the questions; inside `@media print`, set `details::details-content { content-visibility: visible; height: auto; }` to print every answer. I added that to Clear FAQ Block, where it already used `::details-content` to animate opening, and checked it in Chromium's print emulation.
+
 ### 2026-12-14
 When a page has more than one `<nav>`, give each its own accessible name with `aria-label`, and leave the word "navigation" out of it because screen readers already announce the landmark, so use `aria-label="Pages"` rather than `"Pages navigation"`. I wrapped Session Watch's pagination links in a labelled `<nav>`, which were a bare `div` before.
 
