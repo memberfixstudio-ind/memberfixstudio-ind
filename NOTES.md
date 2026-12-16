@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-12-16
+`esc_url()` returns an empty string, not the original, for an empty URL or one with a protocol outside the allowed list (like `javascript:`), so `href="<?php echo esc_url( $url ); ?>"` quietly becomes a link that reloads the current page; check for an empty value and skip the link instead. I did that in Member Snapshot, where a course row with no `url` now renders without its Start/Continue button.
+
 ### 2026-12-15
 A closed `<details>` hides its answer through the `::details-content` pseudo-element (`content-visibility: hidden`), so printing a FAQ gives you only the questions; inside `@media print`, set `details::details-content { content-visibility: visible; height: auto; }` to print every answer. I added that to Clear FAQ Block, where it already used `::details-content` to animate opening, and checked it in Chromium's print emulation.
 
