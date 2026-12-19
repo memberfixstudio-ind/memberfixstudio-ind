@@ -136,6 +136,17 @@ PHP strings and block editor strings are translated separately: `load_plugin_tex
 ## Weekly recaps
 
 <!-- RECAPS:START -->
+### Week of 2026-12-14
+**Shipped:** [On This Page](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/on-this-page) is a table of contents block for long posts, guides and lessons. It lists the page's headings as links, adds any missing anchors, stays in sync as you edit and highlights the section being read, so you no longer need a hand-kept list of links or a large TOC plugin.
+
+**Improved:**
+- **Command Deck:** search results show readable post type names, the palette script loads with `defer`, and the active result stays visible in Windows High Contrast mode.
+- **Session Watch:** the pagination is now a labelled navigation landmark.
+- **Clear FAQ Block:** printing a page now prints every answer, including the closed ones.
+- **Member Snapshot:** a course row with no link no longer shows a button that reloads the page.
+
+**Applied from my notes:** 4 of this week's 5 notes went into code, for example the forced-colors outline in Command Deck, the `::details-content` print rule in Clear FAQ Block and the empty-URL check in Member Snapshot.
+
 ### Week of 2026-12-07
 **Shipped:** [Where Used](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/where-used) shows where each image and file in the Media Library is used (posts, pages, templates, featured images, the site icon and the logo), so you can replace or delete a file without leaving a broken image behind. *Delete Permanently* also warns when a file is still in use.
 
