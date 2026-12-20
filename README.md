@@ -45,9 +45,9 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## What I'm learning
 
 <!-- LEARNING:START -->
+- **2026-12-20:** `sanitize_key()` lowercases its input and strips everything outside `a-z`, `0-9`, `_` and `-`, so it silently changes a mixed-case value like a role slug created with `add_role( 'Premium', ... )`, and a later `in_array()` against the real slug never matches; use `sanitize_text_field()` when the value must be compared as stored. I fixed that in Members Only, where chosen roles with capital letters never matched.
 - **2026-12-19:** In forced-colors mode (Windows High Contrast) the browser sets `box-shadow` to `none`, so a highlight drawn only with an inset shadow disappears; add a real `outline` inside `@media (forced-colors: active)`, e.g. `outline: 2px solid Highlight`. I did that for the selected result and panel edge in Command Deck, whose active row used only a `box-shadow` stripe.
 - **2026-12-16:** `esc_url()` returns an empty string, not the original, for an empty URL or one with a protocol outside the allowed list (like `javascript:`), so `href="<?php echo esc_url( $url ); ?>"` quietly becomes a link that reloads the current page; check for an empty value and skip the link instead. I did that in Member Snapshot, where a course row with no `url` now renders without its Start/Continue button.
-- **2026-12-15:** A closed `<details>` hides its answer through the `::details-content` pseudo-element (`content-visibility: hidden`), so printing a FAQ gives you only the questions; inside `@media print`, set `details::details-content { content-visibility: visible; height: auto; }` to print every answer. I added that to Clear FAQ Block, where it already used `::details-content` to animate opening, and checked it in Chromium's print emulation.
 <!-- LEARNING:END -->
 
 [All development notes](NOTES.md)
