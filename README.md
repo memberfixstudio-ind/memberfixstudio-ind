@@ -45,9 +45,9 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## What I'm learning
 
 <!-- LEARNING:START -->
+- **2026-12-22:** `wp_kses()` removes every tag and attribute you don't list, so `array( 'a' => array() )` keeps the link but drops its `href`; list `'href' => true` (it also checks the protocol), or start from `wp_kses_allowed_html( 'post' )` when you want core's list. I put the schema answer list in Clear FAQ Block behind a new `clear_faq_block_schema_allowed_html` filter, so a site can allow more tags.
 - **2026-12-21:** Casting a request value with `(string) $_POST['option']` raises an "Array to string conversion" warning in PHP 8 when someone sends `option[]=x`, so check `is_scalar()` before casting and treat anything else as an empty value. I added that check to the stop and restore actions in Autoload Checkup.
 - **2026-12-20:** `sanitize_key()` lowercases its input and strips everything outside `a-z`, `0-9`, `_` and `-`, so it silently changes a mixed-case value like a role slug created with `add_role( 'Premium', ... )`, and a later `in_array()` against the real slug never matches; use `sanitize_text_field()` when the value must be compared as stored. I fixed that in Members Only, where chosen roles with capital letters never matched.
-- **2026-12-19:** In forced-colors mode (Windows High Contrast) the browser sets `box-shadow` to `none`, so a highlight drawn only with an inset shadow disappears; add a real `outline` inside `@media (forced-colors: active)`, e.g. `outline: 2px solid Highlight`. I did that for the selected result and panel edge in Command Deck, whose active row used only a `box-shadow` stripe.
 <!-- LEARNING:END -->
 
 [All development notes](NOTES.md)
