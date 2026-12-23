@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-12-23
+`absint()` is just `abs( (int) $value )`, so `absint( -5 )` gives `5`, not `0`, and it has no upper limit; to keep a percentage in range, use `max( 0, min( 100, (int) $value ) )`. I did that in Member Snapshot, so a filtered row with a progress of `150` or `-5` no longer breaks the progress bar or its ARIA value.
+
 ### 2026-12-22
 `wp_kses()` removes every tag and attribute you don't list, so `array( 'a' => array() )` keeps the link but drops its `href`; list `'href' => true` (it also checks the protocol), or start from `wp_kses_allowed_html( 'post' )` when you want core's list. I put the schema answer list in Clear FAQ Block behind a new `clear_faq_block_schema_allowed_html` filter, so a site can allow more tags.
 
