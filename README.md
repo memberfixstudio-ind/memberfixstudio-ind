@@ -45,9 +45,9 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## What I'm learning
 
 <!-- LEARNING:START -->
+- **2026-12-24:** `wp_cache_get_last_changed( 'posts' )` only changes when a post is saved or deleted, so a cache keyed on it goes stale after `update_post_meta()` alone; keep your own salt in the cache group and bump it from `updated_post_meta`. I did that in Where Used, where a featured image set without saving the post still showed the old list for up to a day.
 - **2026-12-23:** `absint()` is just `abs( (int) $value )`, so `absint( -5 )` gives `5`, not `0`, and it has no upper limit; to keep a percentage in range, use `max( 0, min( 100, (int) $value ) )`. I did that in Member Snapshot, so a filtered row with a progress of `150` or `-5` no longer breaks the progress bar or its ARIA value.
 - **2026-12-22:** `wp_kses()` removes every tag and attribute you don't list, so `array( 'a' => array() )` keeps the link but drops its `href`; list `'href' => true` (it also checks the protocol), or start from `wp_kses_allowed_html( 'post' )` when you want core's list. I put the schema answer list in Clear FAQ Block behind a new `clear_faq_block_schema_allowed_html` filter, so a site can allow more tags.
-- **2026-12-21:** Casting a request value with `(string) $_POST['option']` raises an "Array to string conversion" warning in PHP 8 when someone sends `option[]=x`, so check `is_scalar()` before casting and treat anything else as an empty value. I added that check to the stop and restore actions in Autoload Checkup.
 <!-- LEARNING:END -->
 
 [All development notes](NOTES.md)

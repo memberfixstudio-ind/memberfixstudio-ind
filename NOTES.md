@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-12-24
+`wp_cache_get_last_changed( 'posts' )` only changes when a post is saved or deleted, so a cache keyed on it goes stale after `update_post_meta()` alone; keep your own salt in the cache group and bump it from `updated_post_meta`. I did that in Where Used, where a featured image set without saving the post still showed the old list for up to a day.
+
 ### 2026-12-23
 `absint()` is just `abs( (int) $value )`, so `absint( -5 )` gives `5`, not `0`, and it has no upper limit; to keep a percentage in range, use `max( 0, min( 100, (int) $value ) )`. I did that in Member Snapshot, so a filtered row with a progress of `150` or `-5` no longer breaks the progress bar or its ARIA value.
 
