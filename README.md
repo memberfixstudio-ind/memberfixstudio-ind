@@ -45,9 +45,9 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## What I'm learning
 
 <!-- LEARNING:START -->
+- **2026-12-26:** For right-to-left sites, WordPress can load a separate stylesheet if you call `wp_style_add_data( 'handle', 'rtl', 'replace' )`, which swaps `style.css` for `style-rtl.css`; for a small plugin, a few `body.rtl` overrides that flip `left`, `right` and margins are simpler. I did that in Notice Tray, where the tray used to open on the wrong side in RTL languages.
 - **2026-12-25:** Per the HTML spec, moving focus is part of a `mousedown`'s default action, so `e.preventDefault()` in a `mousedown` handler keeps focus in a search input while the later `click` still fires, which is handy for result lists and dropdowns. I used it on the Command Deck panel so clicking its footer no longer kills the arrow keys and Esc.
 - **2026-12-24:** `wp_cache_get_last_changed( 'posts' )` only changes when a post is saved or deleted, so a cache keyed on it goes stale after `update_post_meta()` alone; keep your own salt in the cache group and bump it from `updated_post_meta`. I did that in Where Used, where a featured image set without saving the post still showed the old list for up to a day.
-- **2026-12-23:** `absint()` is just `abs( (int) $value )`, so `absint( -5 )` gives `5`, not `0`, and it has no upper limit; to keep a percentage in range, use `max( 0, min( 100, (int) $value ) )`. I did that in Member Snapshot, so a filtered row with a progress of `150` or `-5` no longer breaks the progress bar or its ARIA value.
 <!-- LEARNING:END -->
 
 [All development notes](NOTES.md)

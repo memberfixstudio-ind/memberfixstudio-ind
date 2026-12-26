@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-12-26
+For right-to-left sites, WordPress can load a separate stylesheet if you call `wp_style_add_data( 'handle', 'rtl', 'replace' )`, which swaps `style.css` for `style-rtl.css`; for a small plugin, a few `body.rtl` overrides that flip `left`, `right` and margins are simpler. I did that in Notice Tray, where the tray used to open on the wrong side in RTL languages.
+
 ### 2026-12-25
 Per the HTML spec, moving focus is part of a `mousedown`'s default action, so `e.preventDefault()` in a `mousedown` handler keeps focus in a search input while the later `click` still fires, which is handy for result lists and dropdowns. I used it on the Command Deck panel so clicking its footer no longer kills the arrow keys and Esc.
 
