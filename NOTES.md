@@ -157,6 +157,19 @@ PHP strings and block editor strings are translated separately: `load_plugin_tex
 ## Weekly recaps
 
 <!-- RECAPS:START -->
+### Week of 2026-12-21
+**Shipped:** [Last Seen](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/last-seen) shows when each person was last on the site, not just when they last logged in, so membership and course sites can sort users by activity, list the members who have been away 90+ days and export them as CSV.
+
+**Improved:**
+- **Notice Tray:** the tray opens on the correct side on right-to-left sites.
+- **Where Used:** the *Used in* list updates when a featured image changes without the post being saved.
+- **Members Only:** chosen roles whose slug contains capital letters now match.
+- **Command Deck:** clicking inside the palette keeps focus in the search box, and the result list has an accessible name.
+- **Clear FAQ Block:** a new filter sets which HTML tags FAQ schema answers keep.
+- **Member Snapshot:** progress values from filtered rows are clamped to 0-100, so the bar can't break.
+
+**Applied from my notes:** all 7 of this week's notes went into code, for example the RTL overrides in Notice Tray, the `is_scalar()` check in Autoload Checkup and the cache salt in Where Used.
+
 ### Week of 2026-12-14
 **Shipped:** [On This Page](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/on-this-page) is a table of contents block for long posts, guides and lessons. It lists the page's headings as links, adds any missing anchors, stays in sync as you edit and highlights the section being read, so you no longer need a hand-kept list of links or a large TOC plugin.
 

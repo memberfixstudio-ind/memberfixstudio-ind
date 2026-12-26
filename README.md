@@ -31,7 +31,7 @@ I'm Rohan Salave, the developer behind [MemberFix Studio](https://memberfix.stud
 | [Command Deck](https://github.com/memberfixstudio-ind/command-deck) | Find admin screens and content with forgiving keyboard search | WordPress REST API · JavaScript |
 | [Clear FAQ Block](https://github.com/memberfixstudio-ind/clear-faq-block) | Paste and edit an FAQ; publish native accordions without front-end JavaScript | `block.json` · React · PHP |
 | [Member Snapshot](https://github.com/memberfixstudio-ind/member-snapshot) | Show membership plans and course progress in one card | MemberPress · LearnDash · block/shortcode |
-| [WordPress Toolbox](https://github.com/memberfixstudio-ind/wordpress-toolbox) | Small, focused WordPress utilities, such as [Notice Tray](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/notice-tray) for tidying admin notices, [Session Watch](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/session-watch) for reviewing and ending user sessions, [Members Only](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/members-only) for showing blocks to chosen members, [Autoload Checkup](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/autoload-checkup) for slimming down autoloaded options, [Where Used](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/where-used) for seeing where each media file is used, and [On This Page](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/on-this-page) for adding a table of contents that builds itself | PHP · WordPress APIs |
+| [WordPress Toolbox](https://github.com/memberfixstudio-ind/wordpress-toolbox) | Small, focused WordPress utilities, such as [Notice Tray](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/notice-tray) for tidying admin notices, [Session Watch](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/session-watch) for reviewing and ending user sessions, [Members Only](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/members-only) for showing blocks to chosen members, [Autoload Checkup](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/autoload-checkup) for slimming down autoloaded options, [Where Used](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/where-used) for seeing where each media file is used, [On This Page](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/on-this-page) for adding a table of contents that builds itself, and [Last Seen](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/last-seen) for finding members who have gone quiet | PHP · WordPress APIs |
 
 ## How I approach the work
 
@@ -55,15 +55,17 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## This week
 
 <!-- WEEKLY:START -->
-**Shipped:** [On This Page](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/on-this-page) is a table of contents block for long posts, guides and lessons. It lists the page's headings as links, adds any missing anchors, stays in sync as you edit and highlights the section being read, so you no longer need a hand-kept list of links or a large TOC plugin.
+**Shipped:** [Last Seen](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/last-seen) shows when each person was last on the site, not just when they last logged in, so membership and course sites can sort users by activity, list the members who have been away 90+ days and export them as CSV.
 
 **Improved:**
-- **Command Deck:** search results show readable post type names, the palette script loads with `defer`, and the active result stays visible in Windows High Contrast mode.
-- **Session Watch:** the pagination is now a labelled navigation landmark.
-- **Clear FAQ Block:** printing a page now prints every answer, including the closed ones.
-- **Member Snapshot:** a course row with no link no longer shows a button that reloads the page.
+- **Notice Tray:** the tray opens on the correct side on right-to-left sites.
+- **Where Used:** the *Used in* list updates when a featured image changes without the post being saved.
+- **Members Only:** chosen roles whose slug contains capital letters now match.
+- **Command Deck:** clicking inside the palette keeps focus in the search box, and the result list has an accessible name.
+- **Clear FAQ Block:** a new filter sets which HTML tags FAQ schema answers keep.
+- **Member Snapshot:** progress values from filtered rows are clamped to 0-100, so the bar can't break.
 
-**Applied from my notes:** 4 of this week's 5 notes went into code, for example the forced-colors outline in Command Deck, the `::details-content` print rule in Clear FAQ Block and the empty-URL check in Member Snapshot.
+**Applied from my notes:** all 7 of this week's notes went into code, for example the RTL overrides in Notice Tray, the `is_scalar()` check in Autoload Checkup and the cache salt in Where Used.
 <!-- WEEKLY:END -->
 
 ## Also building
