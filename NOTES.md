@@ -5,6 +5,9 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+### 2026-12-27
+Calling `get_userdata()` inside a loop costs one query per user unless the cache is warm, so pass the IDs to `cache_users( $ids )` once before the loop and it loads them (and their user meta) in a single go. Session Watch does this for each page of its Signed in table, so a page of 20 people doesn't mean 20 user queries.
+
 ### 2026-12-26
 For right-to-left sites, WordPress can load a separate stylesheet if you call `wp_style_add_data( 'handle', 'rtl', 'replace' )`, which swaps `style.css` for `style-rtl.css`; for a small plugin, a few `body.rtl` overrides that flip `left`, `right` and margins are simpler. I did that in Notice Tray, where the tray used to open on the wrong side in RTL languages.
 
