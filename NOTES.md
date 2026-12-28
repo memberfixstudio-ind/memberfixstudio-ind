@@ -5,6 +5,10 @@ Things I learned while building WordPress plugins, newest first.
 ## Daily notes
 
 <!-- NOTES:START -->
+
+### 2026-12-28
+Since PHP 8.0, passing an array to an internal function that expects a string, like `strip_tags( $value )`, throws a `TypeError` instead of just warning, so anything read from hand-edited or imported data needs an `is_string()` check first. I added that to the Clear FAQ Block schema code, so one malformed item is skipped instead of breaking the page.
+
 ### 2026-12-27
 Calling `get_userdata()` inside a loop costs one query per user unless the cache is warm, so pass the IDs to `cache_users( $ids )` once before the loop and it loads them (and their user meta) in a single go. Session Watch does this for each page of its Signed in table, so a page of 20 people doesn't mean 20 user queries.
 

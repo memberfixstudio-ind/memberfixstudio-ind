@@ -45,9 +45,9 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## What I'm learning
 
 <!-- LEARNING:START -->
+- **2026-12-28:** Since PHP 8.0, passing an array to an internal function that expects a string, like `strip_tags( $value )`, throws a `TypeError` instead of just warning, so anything read from hand-edited or imported data needs an `is_string()` check first. I added that to the Clear FAQ Block schema code, so one malformed item is skipped instead of breaking the page.
 - **2026-12-27:** Calling `get_userdata()` inside a loop costs one query per user unless the cache is warm, so pass the IDs to `cache_users( $ids )` once before the loop and it loads them (and their user meta) in a single go. Session Watch does this for each page of its Signed in table, so a page of 20 people doesn't mean 20 user queries.
 - **2026-12-26:** For right-to-left sites, WordPress can load a separate stylesheet if you call `wp_style_add_data( 'handle', 'rtl', 'replace' )`, which swaps `style.css` for `style-rtl.css`; for a small plugin, a few `body.rtl` overrides that flip `left`, `right` and margins are simpler. I did that in Notice Tray, where the tray used to open on the wrong side in RTL languages.
-- **2026-12-25:** Per the HTML spec, moving focus is part of a `mousedown`'s default action, so `e.preventDefault()` in a `mousedown` handler keeps focus in a search input while the later `click` still fires, which is handy for result lists and dropdowns. I used it on the Command Deck panel so clicking its footer no longer kills the arrow keys and Esc.
 <!-- LEARNING:END -->
 
 [All development notes](NOTES.md)
