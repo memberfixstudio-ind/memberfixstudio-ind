@@ -6,6 +6,9 @@ Things I learned while building WordPress plugins, newest first.
 
 <!-- NOTES:START -->
 
+### 2026-12-29
+Wrapping a `scroll` handler in `requestAnimationFrame` doesn't throttle it, because animation frames fire about as often as scroll events, and MDN notes `passive` doesn't matter for `scroll` either; keep the handler cheap and only act when state changes, or use `IntersectionObserver`. I did that in On This Page, where an end-of-page check only calls `mark()` when it flips.
+
 ### 2026-12-28
 Since PHP 8.0, passing an array to an internal function that expects a string, like `strip_tags( $value )`, throws a `TypeError` instead of just warning, so anything read from hand-edited or imported data needs an `is_string()` check first. I added that to the Clear FAQ Block schema code, so one malformed item is skipped instead of breaking the page.
 
