@@ -6,6 +6,9 @@ Things I learned while building WordPress plugins, newest first.
 
 <!-- NOTES:START -->
 
+### 2026-12-30
+A translation template is just a `.pot` file in the folder your `Domain Path` header points to, and `wp i18n make-pot . languages/my-plugin.pot` builds it from your `__()` calls and `block.json`; without one, translators have nothing to start from. I added one to Members Only, which declared `/languages` but shipped an empty folder.
+
 ### 2026-12-29
 Wrapping a `scroll` handler in `requestAnimationFrame` doesn't throttle it, because animation frames fire about as often as scroll events, and MDN notes `passive` doesn't matter for `scroll` either; keep the handler cheap and only act when state changes, or use `IntersectionObserver`. I did that in On This Page, where an end-of-page check only calls `mark()` when it flips.
 
