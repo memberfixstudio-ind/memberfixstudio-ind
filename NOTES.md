@@ -6,6 +6,9 @@ Things I learned while building WordPress plugins, newest first.
 
 <!-- NOTES:START -->
 
+### 2026-12-31
+A table with no `<caption>` has no accessible name, and an `aria-labelledby` that points at the visible heading above it gives screen reader users that name without repeating the text (WAI-ARIA says to reference a visible label when there is one). I did that for both tables in Autoload Checkup.
+
 ### 2026-12-30
 A translation template is just a `.pot` file in the folder your `Domain Path` header points to, and `wp i18n make-pot . languages/my-plugin.pot` builds it from your `__()` calls and `block.json`; without one, translators have nothing to start from. I added one to Members Only, which declared `/languages` but shipped an empty folder.
 
