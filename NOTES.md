@@ -6,6 +6,9 @@ Things I learned while building WordPress plugins, newest first.
 
 <!-- NOTES:START -->
 
+### 2027-01-01
+A `role="progressbar"` element needs an accessible name (`aria-label` or `aria-labelledby`) plus `aria-valuenow` with `aria-valuemin`/`aria-valuemax`, and a bar that only repeats text already on screen is better marked `role="presentation"` than left as an unnamed progressbar. Member Snapshot follows that split: course bars expose their value and name, while the plan time-left bars stay decorative.
+
 ### 2026-12-31
 A table with no `<caption>` has no accessible name, and an `aria-labelledby` that points at the visible heading above it gives screen reader users that name without repeating the text (WAI-ARIA says to reference a visible label when there is one). I did that for both tables in Autoload Checkup.
 
