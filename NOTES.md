@@ -6,6 +6,9 @@ Things I learned while building WordPress plugins, newest first.
 
 <!-- NOTES:START -->
 
+### 2027-01-02
+The search REST endpoint only gives you a post type's slug (like `sfwd-courses`), but `get_post_types( array( 'show_in_rest' => true ), 'objects' )` returns full objects, so `$type->labels->singular_name` gives you a readable label such as "Course" to show instead. Command Deck passes that map to its script so search results read "Course" or "Membership" rather than the slug.
+
 ### 2027-01-01
 A `role="progressbar"` element needs an accessible name (`aria-label` or `aria-labelledby`) plus `aria-valuenow` with `aria-valuemin`/`aria-valuemax`, and a bar that only repeats text already on screen is better marked `role="presentation"` than left as an unnamed progressbar. Member Snapshot follows that split: course bars expose their value and name, while the plan time-left bars stay decorative.
 

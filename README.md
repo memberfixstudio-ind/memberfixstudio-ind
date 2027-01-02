@@ -45,9 +45,9 @@ Open to custom WordPress plugins, Gutenberg blocks, WooCommerce troubleshooting,
 ## What I'm learning
 
 <!-- LEARNING:START -->
+- **2027-01-02:** The search REST endpoint only gives you a post type's slug (like `sfwd-courses`), but `get_post_types( array( 'show_in_rest' => true ), 'objects' )` returns full objects, so `$type->labels->singular_name` gives you a readable label such as "Course" to show instead. Command Deck passes that map to its script so search results read "Course" or "Membership" rather than the slug.
 - **2027-01-01:** A `role="progressbar"` element needs an accessible name (`aria-label` or `aria-labelledby`) plus `aria-valuenow` with `aria-valuemin`/`aria-valuemax`, and a bar that only repeats text already on screen is better marked `role="presentation"` than left as an unnamed progressbar. Member Snapshot follows that split: course bars expose their value and name, while the plan time-left bars stay decorative.
 - **2026-12-31:** A table with no `<caption>` has no accessible name, and an `aria-labelledby` that points at the visible heading above it gives screen reader users that name without repeating the text (WAI-ARIA says to reference a visible label when there is one). I did that for both tables in Autoload Checkup.
-- **2026-12-30:** A translation template is just a `.pot` file in the folder your `Domain Path` header points to, and `wp i18n make-pot . languages/my-plugin.pot` builds it from your `__()` calls and `block.json`; without one, translators have nothing to start from. I added one to Members Only, which declared `/languages` but shipped an empty folder.
 <!-- LEARNING:END -->
 
 [All development notes](NOTES.md)
