@@ -179,6 +179,19 @@ PHP strings and block editor strings are translated separately: `load_plugin_tex
 ## Weekly recaps
 
 <!-- RECAPS:START -->
+### Week of 2026-12-28
+**Shipped:** [Cron Checkup](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/cron-checkup) lists every scheduled WP-Cron event with the plugin it comes from and whether it ran on time, so you can run a missed event now or remove the ones left behind by old plugins, instead of guessing from Site Health's one-line "A scheduled event has failed" warning.
+
+**Improved:**
+- **Session Watch:** the screen says when it is filtered to one person and links back to everyone.
+- **On This Page:** the last section is marked as current at the end of the page, and the scroll handler dropped a needless animation-frame throttle.
+- **Autoload Checkup:** both tables are named by their headings for screen readers.
+- **Clear FAQ Block:** malformed items are skipped when building the FAQ schema.
+- **Member Snapshot:** progress bars stay visible in Windows High Contrast mode.
+- **Command Deck:** a recently used action is no longer listed twice when the palette opens.
+
+**Applied from my notes:** 4 of this week's 7 notes went into code, for example the `is_string()` check in Clear FAQ Block, the `.pot` translation template in Members Only and the `aria-labelledby` table names in Autoload Checkup.
+
 ### Week of 2026-12-21
 **Shipped:** [Last Seen](https://github.com/memberfixstudio-ind/wordpress-toolbox/tree/main/last-seen) shows when each person was last on the site, not just when they last logged in, so membership and course sites can sort users by activity, list the members who have been away 90+ days and export them as CSV.
 
